@@ -1,6 +1,6 @@
 # 苹果树下 · 工程心理学学习助手
 
-> 公开访问链接（已验证，手机 / 电脑均可打开）：https://apple-garden-psy.app.workbuddy.host/?sharecode=B63PJIYO46
+> 公开链接（GitHub Pages，已验证可用）：https://bnu-engpsy-fall26.github.io/apple-garden-psy/
 > 项目码：AXQZ96（公开）。下载密钥不写入本仓库与任何提交材料。
 
 ## 1. 定义（DEFINE）
@@ -164,7 +164,7 @@ v1 的主要问题是呈现与人设细节：回答用 Markdown 表格（聊天�
 
 - **本地运行**：双击 [index.html](index.html)（需联网）。首页可进知识树、苹果乐园、游戏实验室；点小苹或「问问小苹」对话，回答由课程服务器代理的大模型生成。
 - **测试台**：双击 [eval.html](eval.html)，点「▶ 全部运行」逐题对照参考要点打标签（标签自动提交课程服务器），点「⬇ 导出本页结果 CSV」导出评估数据。
-- **公开访问**：https://apple-garden-psy.app.workbuddy.host/?sharecode=B63PJIYO46 （已验证：首页渲染、联网对话、test.html 均可用）。
+- **公开访问（GitHub Pages）**：https://bnu-engpsy-fall26.github.io/apple-garden-psy/ （已验证：首页渲染、联网对话、test.html 均可用）。备用镜像：https://apple-garden-psy.app.workbuddy.host/?sharecode=B63PJIYO46 。
 
 ### 哪些部分用了 AI，我做了哪些判断
 
