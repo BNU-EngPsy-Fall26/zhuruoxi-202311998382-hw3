@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8e9">
+<title>工程心理学小助手 · 小苹</title>
+<link rel="icon" href="assets/apple.svg" type="image/svg+xml">
+<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="playroom.css">
+<link rel="stylesheet" href="signal-lesson.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="crown" viewBox="0 0 56 48">
+<g stroke-linejoin="round" stroke-linecap="round" stroke="#874715" stroke-width="2.2">
+<path fill="#ffbe34" d="M10 36 4 12l14 8L28 5l11 15 13-9-6 25z"/>
+<path fill="#ffdf58" d="m10 35 1-13 8 4 8-11 11 10 9-5-2 14Z" stroke="none"/>
+<path fill="#ffe981" d="m10 35q17-3 36 0v6q-18-2-35 0z"/>
+<path fill="none" stroke="#fff4b4" d="m10 19 8 5m5-5 5-9 3 5"/>
+<g fill="#ffd54a"><circle cx="5" cy="11" r="3.3"/><circle cx="28" cy="5" r="3.3"/><circle cx="51" cy="10" r="3.3"/></g>
+<path fill="#eb6046" d="m28 20 4 6-4 6-4-6z"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 46"><g stroke="#594329" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#8fb465" d="M2 10q11-4 22 2 11-6 22-2v28q-12-3-22 2-11-5-22-2z"/>
+<path fill="#fffbe2" d="M5 5q10-2 19 4 10-6 19-4v28q-10-2-19 4-9-6-19-4z"/>
+<path fill="none" d="M24 9v27M10 13q6-1 10 2m-10 4q6-1 10 2m-10 4h5m13-7q4-3 10-3m-10 9q4-3 10-3" stroke-width="1.8"/>
+<path fill="#ec6551" d="M31 6v11l3-3 3 2V4Z" stroke-width="1.5"/></g></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.6C6 16.6 2 13.2 2 8.5C2 3.2 8.5 1.1 12 6c3.6-4.9 10-2.8 10 2.5 0 4.6-3.8 7.8-10 12.1Z"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17.5V5l12-2v12.5M9 9l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.7"/><ellipse cx="17.5" cy="16" rx="3.5" ry="2.7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><path d="M6.8 7.2c.5-6.6 10.8-6.4 10.6 0-.2 4.7-5.4 3.5-5.4 8.2M12 20v.4" stroke-width="2.9"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="leaf" viewBox="0 0 26 26"><path d="M22 3C15 7 2 3 5 17c7 8 18 1 17-14Z"/><path d="M2 23 16 11"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 5H4v15h15v-6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M11 0q2 10 12 11-10 3-11 13Q10 14 0 12 10 10 11 0Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="talk" viewBox="0 0 32 30">
+<path d="M7 24C-2 18 1 3 16 3c17 0 20 23-1 23l-7 3Z" stroke="currentColor" stroke-width="2" fill="currentColor"/>
+<g fill="white" stroke="none"><circle cx="9" cy="15" r="1.8"/><circle cx="16" cy="15" r="1.8"/><circle cx="23" cy="15" r="1.8"/></g></symbol>
+</defs></svg>
+<main class="world" id="garden" data-scene="home">
+<div id="wind" aria-hidden="true"></div>
+<header class="header">
+<a class="return-home" href="#home"><svg aria-hidden="true"><use href="#arrow"/></svg>返回首页</a>
+<nav aria-label="花园工具">
+<button class="tool" id="audio" aria-pressed="false" aria-label="播放音乐" data-tip="播放音乐"><svg><use href="#note"/></svg></button>
+<button class="tool" data-open="saved" aria-label="收藏和学习记录" data-tip="收藏和学习记录"><svg><use href="#heart"/></svg><i hidden id="dot"></i></button>
+<button class="tool" data-open="about" aria-label="关于花园" data-tip="关于花园"><svg><use href="#info"/></svg></button>
+</nav>
+</header>
+<section id="home" aria-label="首页">
+  <div class="cover-art" aria-hidden="true">
+    <img class="puff" src="assets/cover/cloud.webp" alt="">
+    <img class="gold-star" src="assets/cover/star.webp" alt="">
+    <img class="heart-doodle" src="assets/cover/heart.webp" alt="">
+    <img class="spiral" src="assets/cover/swirl.webp" alt="">
+    <div class="paper-flight">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M-10 108C43 115 96 86 78 68S26 114 95 90Q127 80 137 57" />
+      </svg>
+      <img src="assets/cover/plane.webp" alt="">
+    </div>
+    <svg class="swoop" viewBox="0 0 175 100" aria-hidden="true">
+      <path d="M161 10C149 42 100 74 88 53C73 26 139 38 97 73Q69 92 13 74M30 62L10 74L22 92" />
+    </svg>
+    <svg class="sun-lines" viewBox="0 0 90 66" aria-hidden="true">
+      <path d="M25 55L5 48M45 35L23 10M70 26L74 5"/>
+    </svg>
+    <div class="paper-flecks"></div>
+  </div>
+  <h1 class="cover-title"><img src="assets/assistant-title.webp" alt="工程心理学小助手" fetchpriority="high" draggable="false"></h1>
+  <button class="welcome" data-open="chat" aria-label="问问小苹" aria-haspopup="dialog">
+    <img src="assets/cover/wave.webp" alt="" fetchpriority="high" draggable="false">
+    <svg class="wave-lines" viewBox="0 0 60 66" aria-hidden="true">
+      <path d="M46 24L39 4M28 36L7 24M23 53L6 57"/>
+    </svg>
+  </button>
+  <button class="chat-label" data-open="chat" aria-label="问问小苹" aria-haspopup="dialog">
+    <svg class="talk-icon" aria-hidden="true"><use href="#talk"/></svg>
+    <img src="assets/cover/ask-word.webp" alt="问问小苹" draggable="false">
+  </button>
+  <nav class="cover-links" aria-label="学习入口">
+    <a class="portal tree-link" id="to-orchard" href="#orchard">
+      <img src="assets/cover/tree.webp" alt="" draggable="false">
+      <span><img src="assets/cover/tree-word.webp" alt="知识树" draggable="false"></span>
+    </a>
+    <button class="portal quiz-link" data-open="quiz" aria-haspopup="dialog">
+      <img src="assets/cover/crown.webp" alt="" draggable="false">
+      <span><img src="assets/cover/crown-word.webp" alt="趣味小测" draggable="false"></span>
+    </button>
+    <button class="portal game-link" data-open="park" aria-haspopup="dialog" aria-label="苹果乐园，苹果分拣和苹果翻翻乐">
+      <img src="assets/cover/apple.webp" alt="" draggable="false">
+      <span><img src="assets/cover/park-word.webp" alt="苹果乐园" draggable="false"></span>
+    </button>
+    <button class="portal lab-link" data-open="lab" aria-haspopup="dialog" aria-label="游戏实验室，概念实验室、隔离区哨岗和老宅巡夜">
+      <img src="assets/cover/controller.webp" alt="" draggable="false">
+      <span><img src="assets/cover/lab-word.webp" alt="游戏实验室" draggable="false"></span>
+    </button>
+    <button class="portal journal-link" data-open="saved" aria-haspopup="dialog" aria-label="学习手账，查看收藏和学习记录">
+      <img src="assets/cover/book.webp" alt="" draggable="false">
+      <span><img src="assets/cover/book-word.webp" alt="学习手账" draggable="false"></span>
+    </button>
+  </nav>
+</section>
+<section id="orchard" aria-label="知识树" hidden>
+<picture class="scene"><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait-fruiting.webp"><img src="assets/orchard-fruiting.webp" alt="" draggable="false"></picture>
+<div class="hero">
+<h1><img src="assets/title.png" alt="苹果树下" draggable="false" fetchpriority="high"></h1>
+<p>和小苹一起，发现生活里的<span>工程心理学</span>。</p>
+<div class="actions">
+<button class="cta primary prop-entrance" data-open="chat" aria-haspopup="dialog">
+  <img src="assets/entry-crown.webp" width="600" height="387" alt="" draggable="false">
+  <span class="entry-label">问问小苹</span>
+</button>
+<button class="cta secondary prop-entrance" data-open="library" aria-haspopup="dialog">
+  <img src="assets/entry-book.webp" width="600" height="364" alt="" draggable="false">
+  <span class="entry-label">知识目录</span>
+</button>
+</div>
+</div>
+<button id="pick" class="sign prop-entrance" aria-label="摘颗苹果，随机读一张知识卡" aria-haspopup="dialog">
+  <svg class="wood art" viewBox="0 0 240 142" aria-hidden="true">
+    <defs>
+      <linearGradient id="honey" x2="0" y2="1">
+        <stop stop-color="#ffe4a7"/><stop offset=".42" stop-color="#ffdb8a"/><stop offset="1" stop-color="#f3b75f"/>
+      </linearGradient>
+      <pattern id="fibre" width="211" height="31" patternUnits="userSpaceOnUse">
+        <path d="M-2 6Q35 -2 75 5T145 7T217 5M-2 20Q22 22 46 18T100 17T160 24T214 20M64 26q30-7 61 1M120 13q25 7 48 1t50-1" stroke="#aa5d23" fill="none" opacity=".22" stroke-width="1.5"/>
+        <path d="M0 10Q48 3 71 9T135 12M23 25Q45 20 66 24M134 28q21-2 42 1" stroke="#fff1b7" fill="none" opacity=".57" stroke-width="2.2"/>
+      </pattern>
+      <path id="plank" d="M12 59Q69 56 115 58T227 57Q234 57 234 63L235 80L227 84L235 87L234 121Q233 128 226 128L165 127L160 120L159 127Q107 126 62 128L14 128Q7 127 7 123L6 100L16 96L7 94L6 66Q6 60 12 59Z"/>
+      <path id="rope" d="M29 72Q79 43 116 13Q121 9 126 14Q167 46 212 70"/>
+    </defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="cord">
+      <use href="#rope" stroke="#623514" stroke-width="7.5"/>
+      <use href="#rope" stroke="#ecb55b" stroke-width="3.6"/>
+      <use href="#rope" stroke="#a46533" stroke-width="3.5" stroke-dasharray="2 5"/>
+      <circle cx="121" cy="13" r="8" fill="#603818" stroke="#552f18" stroke-width="3"/>
+      <circle cx="119" cy="11" r="6" fill="#a96c3d" stroke="#532f18" stroke-width="2.5"/>
+      <path d="M116 10l3-2" stroke="#ffe7a8" stroke-width="2.2"/>
+      </g>
+      <use href="#plank" y="6" fill="#af622d" stroke="#713a1c" stroke-width="4"/>
+      <use href="#plank" fill="url(#honey)"/>
+      <use href="#plank" fill="url(#fibre)" stroke="#76421d" stroke-width="3.6"/>
+      <path d="M11 78L11 66Q10 63 16 63Q53 60 104 62M125 63L213 62M17 124L95 123M183 123L223 123Q230 123 230 117" stroke="#ffedab" stroke-width="3"/>
+      <path d="M8 94L35 95M224 84L205 85M161 126L158 113M22 117q11-4 21-1" stroke="#c78641" stroke-width="1.7"/>
+      <g fill="#945221" stroke="#794920" stroke-width="2.4">
+        <circle cx="20" cy="73" r="3.2"/><circle cx="220" cy="72" r="3.2"/>
+      </g>
+      <g transform="translate(187 55) rotate(-14)" stroke="#48622b" stroke-width="2.7">
+        <path d="M13 7Q14 -25 53 -20Q39 17 13 7Z" fill="#82aa44"/>
+        <path d="M14 7Q3 -7 -21 -10Q-14 14 14 7Z" fill="#abbe4e"/>
+        <path d="M8 12Q26 -2 40 -10M16 6L-6 -2" stroke-width="2"/>
+      </g>
+    </g>
+  </svg>
+  <span class="sign-label"><img src="assets/apple.svg" alt="">摘颗苹果</span>
+  <span class="sign-tip" aria-hidden="true">随机读一张知识卡</span>
+</button>
+<div id="apples" role="group" aria-label="果园里的十周知识卡"></div>
+<button class="trunk" data-open="library" aria-label="从树干打开十周知识树" tabindex="-1"><span>打开知识目录</span></button>
+<div class="flight" aria-hidden="true">
+<svg class="trail" viewBox="0 0 158 104"><path d="M4 89c39 14 93-9 87-39-3-16-28-11-22 9 7 25 60 17 74-40" stroke="#917347" stroke-width="1.8" stroke-dasharray="4 7"/></svg>
+<svg class="butterfly" viewBox="0 0 62 53"><g stroke="#4a5e61" stroke-linejoin="round" stroke-width="1.7"><path fill="#82bfdf" d="M30 31C28 17 12 3 5 7c-8 3 3 21 12 23-9 8 4 21 13 4Z"/><path fill="#6eaed6" d="M31 31C35 16 45 1 54 5c10 4-4 25-11 25 10 6 0 20-12 4Z"/><path d="M31 39q-1-18 7-22m-8 14q-1-10-8-13M27 31 12 16m24 15 12-15"/><path d="M26 35 18 38m19-3 7 3" stroke="ivory" stroke-width="2.6"/></g></svg>
+</div>
+<div id="sparkles" aria-hidden="true"></div>
+</section>
+<button class="girl" data-open="chat" aria-label="问问小苹" aria-haspopup="dialog">
+<span class="shadow"></span>
+<img id="ping" src="assets/ping.png" alt="" draggable="false">
+<canvas id="turn" width="312" height="574" hidden></canvas>
+<span class="greeting" aria-hidden="true">嗨，我是小苹！</span>
+</button>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+<div class="sheet">
+<header class="panelhead">
+<button class="circle back" id="back" aria-label="返回" hidden><svg><use href="#arrow"/></svg></button>
+<div id="emblem"></div><div class="headtext"><h2 id="panelTitle"></h2><p id="subtitle"></p></div>
+<button class="circle" id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+</header>
+<div id="content"></div>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script src="assets/poses.js"></script>
+<script src="config.js"></script>
+<script src="cards.js"></script>
+<script src="agent.js"></script>
+<script src="chat.js"></script>
+<script src="practice.js"></script>
+<script src="playroom.js"></script>
+<script src="signal-lesson.js"></script>
+<script src="garden.js"></script>
+<script src="motion.js"></script>
+</body></html>

@@ -1,0 +1,207 @@
+/* 两组游戏沿用首页的贴纸和知识卡的纸张色。 */
+#emblem>.pad-icon{width:52px;rotate:-7deg;display:block}
+#panel:is([data-screen=park],[data-screen=lab],[data-screen=warning]){height:min(560px,89dvh);width:min(580px,94vw)}
+#panel[data-screen=experiment]{width:min(1020px,98vw);height:95dvh}
+[data-screen=experiment] .panelhead{padding:10px 20px}
+[data-screen=experiment] iframe{width:100%;flex:1;min-height:0;border:0}
+.play-menu,.lab-options,.sort-intro,.sort-play,.round-report{background:radial-gradient(#e9d7ae61 .85px,transparent 1px) 0 0/17px 17px}
+.play-menu,.lab-options{display:flex;flex-direction:column;padding:24px;gap:16px}
+.play-menu>*{flex-shrink:0}
+.choice,.lab-choice{
+  --accent:#8c3b22;
+  display:flex;align-items:center;text-align:left;gap:18px;padding:17px 20px;
+  color:#512e1b;background:#fff0c9;border:2px solid #794429;border-radius:25px 21px 28px 19px;
+  box-shadow:0 4px #c99f67,inset 0 0 0 3px #fff7e4;flex-grow:1
+}
+:is(.choice,.lab-choice):hover{transform:translateY(-3px);box-shadow:0 6px #c99f67}
+:is(.choice,.lab-choice):active{transform:translateY(2px)}
+.play-menu b,.sort-intro h3,.round-report h3{font:900 26px/1.35 var(--hand)}
+.play-menu small,.play-menu strong{display:block;font-size:14px;line-height:1.55;margin-top:5px}
+.play-menu strong{font-size:13px;margin-top:9px;color:var(--accent)}
+.play-menu strong svg{margin-left:6px}
+.match-choice{background:#dfedf9;--accent:#2a5683}
+.mini-scene{width:34%;position:relative;flex:none;aspect-ratio:1.45}
+.mini-scene>img,.mini-scene>.specimen{position:absolute;width:53%;top:5%;left:0;rotate:-14deg;filter:drop-shadow(0 4px 2px #85452038)}
+.mini-scene>.specimen,.mini-scene>img+img{left:43%;top:1%;rotate:12deg}
+.match-choice .mini-scene>img{box-sizing:border-box;padding:6%;background:#fffef4;border:2px solid #845431;border-radius:13%}
+.match-choice .mini-scene>img+img{top:10%;width:57%;padding-block:10%}
+.play-link,.round-link{font-weight:700;display:flex;gap:9px;color:#745130;align-items:center;justify-content:center;min-height:38px;font-size:14px;align-self:center}
+.play-link img{width:34px;rotate:-6deg}
+.play-link:hover,.round-link:hover{color:#a63821;text-decoration:underline}
+.lab-menu{gap:13px}
+.lab-choice{gap:16px;padding:10px 17px;border-width:1.5px;box-shadow:0 3px #dbc3a0}
+.lab-choice>svg:first-child{width:17%;height:auto;stroke:#553322;stroke-width:5px;rotate:-5deg}
+.lab-choice>svg:last-child{margin-left:auto}
+.lab-choice b{font-size:21px}
+.lab-choice small{font-size:13px;margin:3px 0}
+.lab-choice strong{font-size:12px;margin:3px 0 0}
+.lab-A{background:#e8efd9}
+.lab-B{background:#eee7fa}
+.opt-in{font-size:13px;line-height:1.6;color:#835337;margin:5px 0 -2px}
+.lab-options{justify-content:safe center;gap:20px;line-height:1.7}
+.caution{background:#fff0cf;padding:15px 18px;border-radius:19px}
+.caution b{font-size:18px;color:#8a3415}
+.caution p{margin-top:4px;font-size:15px}
+.lab-options label{cursor:pointer}
+.lab-options input{accent-color:#ba3826;vertical-align:middle}
+.lab-options input[type=range]{display:block;width:100%;margin:10px 0 5px}
+.lab-options output,.strength small span{float:right}
+.strength small{display:block;font-size:13px}
+.lab-options fieldset{border:none;margin:0;padding:0;display:flex;gap:25px}
+.lab-options legend,.strength,.lab-options label{font-size:15px}
+.lab-options legend,.strength{font-weight:700}
+.lab-options legend{margin-bottom:6px}
+.round-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* 红苹果用封面的原画。紫斑与阴影的深浅、位置、形状随每颗苹果改变。 */
+.specimen{position:relative;display:inline-block;aspect-ratio:496/586;rotate:var(--angle);flex:none}
+.specimen img{display:block;width:100%;height:auto}
+.specimen i{position:absolute;translate:-50% -50%;aspect-ratio:1.05;border-radius:47% 53% 54% 35%;background:radial-gradient(ellipse,var(--pigment) 42%,transparent 73%);filter:drop-shadow(1px -1px 1px var(--pigment))}
+.specimen i:after{content:"";position:absolute;inset:5%;background:repeating-linear-gradient(125deg,#ffbbc521 0 1px,transparent 1px 3px);border-radius:45%}
+.sort-intro,.sort-play,.round-report{padding:20px 26px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:15px;text-align:center}
+.sort-intro>*,.sort-play>*,.round-report>*{flex-shrink:0}
+.sorting-scene{
+  width:100%;height:clamp(155px,24dvh,219px);position:relative;overflow:hidden;isolation:isolate;
+  border:2px solid #76411e;border-radius:26px 17px 27px 22px;background:#cae8ee url(assets/orchard-fruiting.webp) center 80%/cover;box-shadow:0 3px #be9058
+}
+.sorting-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#fff9dc11,#fffbe986);backdrop-filter:blur(1.4px)}
+.guide{position:absolute;bottom:3%;left:5%;height:90%;max-width:23%;object-fit:contain;object-position:center bottom;rotate:-4deg;filter:drop-shadow(1px 3px 1px #5a311754)}
+.line-shadow{position:absolute;bottom:-2%;left:32%;width:57%;height:20%;border-inline:12px solid #814b2d;background:#e6bc79;box-shadow:inset 0 8px #7e452f4f}
+.belt{width:74%;height:17%;position:absolute;bottom:10%;right:2%;border-radius:100px;border:3px solid #562e1b;background:#87bfca;box-shadow:0 3px #683c24,inset 0 0 0 3px #f9e6aa;overflow:hidden}
+.belt span{display:block;position:absolute;inset:0 -52px;background:radial-gradient(circle,#774322 0 2px,#ffdb6d 3px 6px,#733d1a 7px 8px,transparent 9px) center/40px 100%}
+[data-status=running]:not(.paused) .belt span{animation:moving-belt 1s infinite linear}
+@keyframes moving-belt{to{translate:40px 0}}
+.lane{position:absolute;inset:0 3% 26% 25%;--progress:.5;container-type:inline-size}
+.lane .specimen{position:absolute;bottom:0;left:calc(17% + 66% * var(--progress));translate:-50% 0;width:32%;max-width:124px;filter:drop-shadow(1px 3px 1px #5428124a)}
+.sort-intro .sorting-scene{height:clamp(210px,32dvh,282px)}
+.sort-intro h3{font-size:clamp(17px,3.8vw,22px);text-wrap:balance}
+.sort-intro h3 span{display:inline-block}
+.sort-intro .examples .specimen{position:relative;width:min(65%,12dvh);translate:none;left:0;order:3;margin-top:5px}
+.examples{position:absolute;bottom:0;height:100%;align-items:flex-end!important;gap:0!important}
+.examples>div{display:flex;width:49%;align-items:center;flex-direction:column}
+.examples b,.examples small{background:#fff9e9;box-shadow:0 3px 0 #74432427;width:min(100%,128px)}
+.examples b{padding:5px 0 0;font:900 20px/1.2 var(--hand);border-radius:13px 13px 0 0;color:#375b25}
+.examples>div+div b{color:#a32620}
+.examples small{padding:3px 0 5px;border-radius:0 0 13px 13px}
+.reason{font-weight:bold;color:#60371d;font-size:15px}
+#skip-practice{padding:6px 10px;font-size:13px}
+.examples,.level,.decisions,.sort-live,.sort-status{display:flex;width:100%;justify-content:center;align-items:center;gap:12px}
+.examples small,.level small,.decisions small{font-size:13px;display:block;line-height:1.55;font-weight:400}
+.level button{flex:1;font-size:16px;font-weight:bold;line-height:1.5;padding:9px 4px;border:1.5px solid #c5a679;border-radius:15px;background:#fffcf1}
+.level button[aria-pressed=true]{background:#ffe47c;color:#642d13;border-color:#87421c;box-shadow:0 2px #784415}
+.sort-help,.round-report p{font-size:14px;line-height:1.75;color:#704d30;text-wrap:pretty}
+#sort-start{font-size:16px;padding:11px 26px}
+.sort-status,.sort-live{justify-content:space-between;font-variant-numeric:tabular-nums}
+.sort-status strong{font:900 21px var(--hand)}
+#pause-sort{padding:7px 16px;background:#fff6d8;border-radius:24px;border:1.5px solid #986435;font-weight:bold}
+.time-track{width:100%;height:10px;background:#ead7b8;border-radius:16px;overflow:hidden}
+.time-track span{display:block;width:100%;height:100%;transform-origin:left;background:#5c933b}
+.sort-play .sorting-scene{height:clamp(215px,39dvh,336px)}
+.sort-play .lane .specimen{max-width:min(34%,18dvh)}
+.decisions{margin-top:6px;gap:18px}
+.decisions button{width:45%;max-width:234px;padding:11px 4px;border:2px solid #533323;border-radius:17px;box-shadow:0 4px #684026;transition:transform .1s}
+.decisions b{font:900 25px/1.35 var(--hand)}
+.decisions button:disabled{opacity:.65;cursor:default}
+.decisions button:enabled:active{transform:translateY(3px);box-shadow:0 1px #684026}
+.decisions .pass{background:#d3eda1;color:#30451e}
+.decisions .pick{background:#ffc8b4;color:#732416}
+.sort-live{justify-content:center;gap:30px;font-size:14px;color:#734524}
+.verdict:not(:empty){position:absolute;z-index:2;top:8%;left:60%;translate:-50%;rotate:-3deg;padding:8px 15px;background:#fffcf1;border:2px solid;border-radius:15px;box-shadow:0 3px #75502163;animation:stamp .25s ease-out}
+.verdict b{font:1000 clamp(25px,4.5vw,42px)/1.2 var(--hand);-webkit-text-stroke:.5px}
+.verdict small{font-weight:bold;display:block;font-size:14px;white-space:nowrap}
+.sorting-scene.paused:after{position:absolute;inset:0;content:"已暂停";display:grid;place-items:center;color:white;background:#432816ea;font:900 30px var(--hand)}
+[data-status=H],.res-H{color:#2c6b20}
+[data-status=FA],.res-FA{color:#ad4b04}
+[data-status=M],.res-M{color:#b32924}
+[data-status=CR],.res-CR{color:#245f9e}
+[data-status=H] .specimen,[data-status=FA] .specimen{animation:plucked .55s ease-in forwards}
+[data-status=CR] .specimen,[data-status=M] .specimen,[data-status=timeout] .specimen{animation:passed .55s ease-in forwards}
+@keyframes stamp{from{scale:.6;opacity:.1}70%{scale:1.1}}
+@keyframes plucked{to{transform:translateY(-190%) rotate(-24deg);opacity:0}}
+@keyframes passed{to{left:134%;opacity:0}}
+
+.round-report table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:6px;font-size:16px}
+.round-report th{font-size:16px;font-family:var(--hand)}
+.round-report th:first-child{width:25%}
+.round-report td{font:900 19px/1.4 var(--hand);padding:9px 4px;border:1.6px solid;border-radius:15px 11px 16px 10px}
+.round-report td b{display:block;font:900 34px Georgia,serif}
+.res-H{background:#e6f3d4}
+.res-FA{background:#fff0cb}
+.res-M{background:#ffe2d7}
+.res-CR{background:#e2eff8}
+.round-report dl{margin:0;padding:12px 0;display:grid;grid-template-columns:repeat(4,1fr);width:100%;background:#fff0d2;border-radius:18px;font-size:14px}
+.round-report dl>div+div{border-left:1px dashed #d5b881}
+.round-report dd{margin:4px 0 0;font-weight:700;font-size:17px}
+@media(max-width:620px){
+  .play-menu,.lab-options,.sort-intro,.sort-play,.round-report{padding:17px 13px;gap:14px}
+  .choice,.lab-choice{gap:12px;padding:12px}
+  .play-menu b,.sort-intro h3,.round-report h3{font-size:21px}
+  .play-menu small,.lab-choice strong{font-size:12px}
+  .lab-choice>svg:first-child{width:20%}
+  .lab-choice>svg:last-child{width:17px}
+  .lab-choice b{font-size:19px}
+  .opt-in{font-size:12px}
+  .examples>div{width:48%;padding:0 2px}
+  .sort-intro .sorting-scene{height:clamp(193px,30dvh,260px)}
+  .examples small,.level small{font-size:12px}
+  .sort-help,.round-report p{font-size:13px}
+  .decisions b{font-size:21px}
+  .sort-play .sorting-scene{height:min(38dvh,76vw)}
+  .sort-play .lane .specimen{width:34%}
+  .guide{left:1.5%;height:80%}
+  .level,.decisions,.sort-status{gap:7px}
+  .sort-status,.sort-status strong{font-size:15px}
+  .round-buttons{gap:9px}
+  .round-buttons .mini{font-size:14px;padding:10px 14px}
+  .round-report dd{font-size:14px}
+  .round-report dt{font-size:12px}
+  .round-report td,.round-report th{font-size:15px}
+  .round-report td b{font-size:28px}
+  .verdict small{font-size:12px}
+  .verdict:not(:empty){padding:7px}
+  #emblem>.pad-icon{width:37px}
+}
+@media(max-width:395px){
+  [data-screen=experiment] #emblem,[data-screen=warning] #emblem,[data-screen=sort] #emblem,[data-screen=report] #emblem{display:none}
+  .round-buttons .mini{padding-inline:10px}
+}
+@media(max-width:340px){
+  .level button,.sort-status,.sort-status strong,.examples small,.round-report dd{font-size:12px}
+  #sort-start{font-size:13px;padding:10px 16px}
+  .examples small{font-size:10px}
+  .round-report th,.round-buttons .mini{font-size:12px}
+  .round-buttons .mini{padding:9px}
+  .lab-choice>svg:last-child{display:none}
+}
+@media(max-height:690px){
+ .sort-play,.sort-intro,.round-report{gap:9px;padding-block:10px}
+ .sort-play .sorting-scene{height:min(37dvh,63vw)}
+ .sort-intro .sorting-scene{height:clamp(160px,27dvh,190px)}
+ .sort-intro .examples .specimen{max-width:min(9dvh,48px)}
+ .examples b{font-size:16px}
+ .decisions button,.level button{padding-block:5px}
+ .round-report td{padding-block:5px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .sort-play{display:grid;grid-template-columns:minmax(0,1fr) 27%;grid-template-rows:32px 5px 1fr;gap:6px 14px;padding:6px 14px}
+ .sort-play .time-track{grid-column:1;grid-row:2;height:5px}
+ .sort-play .sorting-scene{grid-column:1;grid-row:3;height:100%}
+ .sort-play .lane .specimen{max-width:26dvh}
+ .warmup{display:flex;gap:8px}
+ .warmup .sorting-scene{height:46dvh}
+ .warmup .decisions{flex-direction:row}
+ .warmup .decisions button{width:40%}
+ .warmup .reason{font-size:13px}
+ .sort-status,.sort-status strong,.sort-live{font-size:13px;gap:6px}
+ .sort-live{grid-column:2;grid-row:1;flex-wrap:wrap;font-size:12px}
+ .decisions{grid-column:2;grid-row:2/4;flex-direction:column;gap:12px;margin:0}
+ .decisions button{width:96%;padding:5px}
+ .decisions b{font-size:18px}
+ #pause-sort{padding:4px 10px}
+ .verdict b{font-size:21px}
+ .verdict small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sorting-scene *{animation:none!important}
+ .sort-play .lane .specimen{left:50%}
+}

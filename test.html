@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>苹果树下 · 试用反馈（约 15 分钟）</title>
+<link rel="icon" href="assets/apple.svg" type="image/svg+xml">
+<style>
+:root{--choco:#503520;--red:#c83b2c;--leaf:#3b6136;--paper:#fff9e9;--line:#dfd1b7;--hand:'STKaiti','KaiTi','Kaiti SC','FangSong','Microsoft YaHei',serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.7 'Microsoft YaHei','PingFang SC',sans-serif;color:var(--choco);background:#ffefd1}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+header{background:var(--paper);border:2px solid var(--line);border-radius:20px;box-shadow:0 4px 0 #7844212b;padding:20px 22px;margin-bottom:18px}
+header h1{margin:6px 0 4px;font:1000 26px/1.3 var(--hand);letter-spacing:.05em}
+header h1 img{width:1.2em;height:1.2em;vertical-align:-.18em;margin-right:.25em}
+header p{margin:0;color:#6d5537}
+.back{display:inline-block;color:var(--leaf);text-decoration:none;font-weight:700}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;box-shadow:0 3px 0 #78442122;padding:18px 20px;margin:14px 0}
+.card h2{margin:0 0 10px;font:900 19px/1.4 var(--hand);letter-spacing:.04em}
+.card h2 small{font:13px/1 'Microsoft YaHei',sans-serif;color:#8a704d;font-weight:400;margin-left:.6em}
+.task{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.task b{color:#6d3a1d}
+.task p{margin:4px 0 8px;font-size:14px;color:#5d4830}
+a.go{display:inline-block;background:#ffe9b8;border:2px solid #c99a4e;border-radius:999px;padding:3px 14px;color:#7c4318;font-weight:700;text-decoration:none;box-shadow:0 2px 0 #c99a4e66}
+a.go:hover,a.go:focus-visible{background:#ffdf9e;transform:translateY(-1px)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-width:34px;height:34px;border-radius:50%;border:2px solid #b49462;background:#fffdf3;color:#6d5537;font-weight:700;cursor:pointer;text-align:center;line-height:30px;padding:0 6px;user-select:none;transition:all .15s}
+.chip:hover{background:#ffedc2}
+.chip[aria-pressed=true]{background:var(--red);border-color:#a33225;color:#fff8ea;box-shadow:0 2px 0 #8d2a1f}
+.chip.g[aria-pressed=true]{background:var(--leaf);border-color:#2c4d29;box-shadow:0 2px 0 #2c4d29}
+.state{display:flex;gap:8px}
+.st{border:2px solid #b49462;border-radius:999px;background:#fffdf3;padding:3px 14px;font-weight:700;color:#6d5537;cursor:pointer}
+.st[aria-pressed=true]{background:#f3b75f;border-color:#a8722b;color:#5c3a12}
+.q{flex:1 1 100%;margin-top:6px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;background:#fffdf3;resize:vertical;min-height:52px}
+.q:focus{outline:2px solid #116695}
+.legend{font-size:12.5px;color:#8a704d;margin:2px 0 6px}
+input[type=text]{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;color:inherit;background:#fffdf3;width:180px}
+input[type=text]:focus{outline:2px solid #116695}
+#make{display:block;width:100%;margin:20px 0 10px;padding:14px;font:900 20px/1.2 var(--hand);letter-spacing:.08em;color:#fff8ea;background:var(--red);border-radius:18px;box-shadow:0 4px 0 #8d2a1f;cursor:pointer}
+#make:hover{filter:brightness(1.06)}
+#make:active{transform:translateY(3px);box-shadow:0 1px 0 #8d2a1f}
+#out{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:13px/1.6 Consolas,'Microsoft YaHei',monospace;background:#fffdf3;color:#5d4830}
+.tips{font-size:12.5px;color:#8a704d;margin-top:10px}
+.done{color:var(--leaf);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="back" href="index.html" target="_blank" rel="noopener">← 先去逛逛「苹果树下」</a>
+  <h1><img src="assets/apple.svg" alt="">小苹需要你的帮忙！</h1>
+  <p>请依次完成 <b>三个小任务</b>，再填一个 <b>小问卷</b>，全程约 <b>15～20 分钟</b>。不用写名字，做完点最下面的「生成反馈并复制」，把复制的内容发回给发起测试的同学就可以啦。真实感受最重要，吐槽最受欢迎 🍎</p>
+</header>
+
+<section class="card" id="tasks">
+  <h2>① 三个小任务 <small>每做完一个，点一下右边的状态</small></h2>
+
+  <div class="task">
+    <b>任务 1｜查概念</b>
+    <p>读一张知识卡（推荐 W03 信号检测论或 W10 工作负荷），看看定义、生活案例，再点一下定义旁边的<b>页码</b>，浏览器会打开课件原页。</p>
+    <a class="go" href="index.html#W03" target="_blank" rel="noopener">去查一张知识卡</a>
+    <div class="row"><span>做完了吗：</span><div class="state" data-task="查概念"><button class="st" type="button">完成了</button><button class="st" type="button">没做完</button></div></div>
+    <textarea class="q" data-note="查概念" placeholder="（选填）这一步的感受，比如好不好找、页码跳转好不好用…"></textarea>
+  </div>
+
+  <div class="task">
+    <b>任务 2｜向小苹追问</b>
+    <p>回到首页点<b>小苹</b>，问一个你上课没搞懂的概念，比如「辨别力 d' 和判断标准 β 怎么区分？」她可能先推荐课件——试试快捷按钮「看过了，还是不懂」「直接给我讲讲」，<b>至少追问 2 轮</b>。（需要联网）</p>
+    <a class="go" href="index.html" target="_blank" rel="noopener">去问问小苹</a>
+    <div class="row"><span>做完了吗：</span><div class="state" data-task="追问"><button class="st" type="button">完成了</button><button class="st" type="button">没做完</button></div></div>
+    <textarea class="q" data-note="追问" placeholder="（选填）她讲得懂吗？像不像师姐？…"></textarea>
+  </div>
+
+  <div class="task">
+    <b>任务 3｜分拣一局再复盘</b>
+    <p>首页点<b>红苹果</b>进「苹果乐园」→「苹果分拣」，看对照图（毒苹果有紫斑），选任意难度玩一局 20 颗，结束后看四格结算，点<b>「请小苹分析本局」</b>，可以继续追问。（键盘 ← 放行、→ 挑出）</p>
+    <a class="go" href="index.html" target="_blank" rel="noopener">去玩苹果分拣</a>
+    <div class="row"><span>做完了吗：</span><div class="state" data-task="分拣复盘"><button class="st" type="button">完成了</button><button class="st" type="button">没做完</button></div></div>
+    <textarea class="q" data-note="分拣复盘" placeholder="（选填）对照图清楚吗？计时紧张吗？小苹的分析有用吗？…"></textarea>
+  </div>
+</section>
+
+<section class="card" id="sus">
+  <h2>② 这套网站好不好用 <small>SUS 量表，每题选 1～5</small></h2>
+  <p class="legend">1＝非常不同意，2＝不同意，3＝不确定，4＝同意，5＝非常同意</p>
+  <div id="suslist"></div>
+</section>
+
+<section class="card" id="trust">
+  <h2>③ 你有多信任小苹 <small>每题选 1～7</small></h2>
+  <p class="legend">1＝非常不同意 ～ 7＝非常同意</p>
+  <div id="trustlist"></div>
+</section>
+
+<section class="card">
+  <h2>④ 想吐槽的 <small>随便写一两句就好</small></h2>
+  <p><b>如果只能让我改一处</b>，你最想改什么？</p>
+  <textarea class="q" data-note="最想改的一处" placeholder="具体到哪一屏、哪个按钮最好…"></textarea>
+  <p style="margin-top:10px"><b>其他想法</b>：人设、讲解方式、画风、游戏……都可以。</p>
+  <textarea class="q" data-note="其他想法" placeholder="（选填）"></textarea>
+  <div class="row" style="margin-top:12px"><span>你用的设备：</span>
+    <div class="state" data-task="设备"><button class="st" type="button">电脑</button><button class="st" type="button">手机</button></div>
+    <span style="margin-left:14px">称呼（选填）：</span><input type="text" id="nick" maxlength="12" placeholder="随便起一个">
+  </div>
+</section>
+
+<button id="make" type="button">生成反馈并复制</button>
+<textarea id="out" readonly hidden></textarea>
+<p class="tips">小提示：和小苹的对话会记录在课程服务器上，请勿输入姓名、学号等隐私；AI 回答可能出错，有错正好写进吐槽里。分数没有好坏，真实最重要，谢谢你！🍎</p>
+</main>
+
+<script>
+'use strict';
+const SUS=['我想经常使用这个系统。','我觉得这个系统过于复杂。','我觉得这个系统很容易使用。','我觉得我需要别人的帮助才能使用这个系统。','我发现这个系统的各个功能结合得很好。','我觉得这个系统里有太多不一致的地方。','我觉得大多数人会很快学会使用这个系统。','我觉得这个系统用起来很繁琐。','使用这个系统时我感到很有信心。','我在使用这个系统之前需要学习很多东西。'];
+const TRUST=['小苹是可靠的。','小苹的表现是可预测的，不会突然给出莫名其妙的结果。','小苹有能力完成我交给它的任务。','小苹的回答是诚实的，不懂的地方会承认。','小苹是可依赖的。','总体上，小苹是值得信赖的。'];
+const state={tasks:{},notes:{},sus:{},trust:{},device:'电脑'};
+
+function buildScale(el,items,key,max){
+  items.forEach((t,i)=>{
+    const row=document.createElement('div');row.className='row';
+    const lab=document.createElement('span');lab.style.flex='1 1 240px';lab.textContent=(i+1)+'. '+t;
+    const g=document.createElement('div');g.className='scale';
+    for(let v=1;v<=max;v++){
+      const c=document.createElement('button');c.type='button';c.className='chip'+(max>5?' g':'');c.textContent=v;
+      c.setAttribute('aria-pressed','false');c.dataset.v=v;c.dataset.k=key;c.dataset.i=i;
+      g.appendChild(c);
+    }
+    row.append(lab,g);el.appendChild(row);
+  });
+}
+buildScale(document.getElementById('suslist'),SUS,'sus',5);
+buildScale(document.getElementById('trustlist'),TRUST,'trust',7);
+
+function pick(group,btn){
+  group.querySelectorAll('.st,.chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.st,.chip');if(!b)return;
+  const g=b.closest('.state,.scale');
+  if(g.classList.contains('state')){
+    pick(g,b);
+    const t=g.dataset.task;
+    if(t==='设备'){state.device=b.textContent;}
+    else{state.tasks[t]=b.textContent==='完成了'?'完成':'未完成';}
+  }else{
+    pick(g,b);
+    state[b.dataset.k][b.dataset.i]=+b.dataset.v;
+  }
+});
+document.querySelectorAll('.q').forEach(t=>t.addEventListener('input',()=>state.notes[t.dataset.note]=t.value.trim()));
+
+function toast(msg){const d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;left:50%;bottom:26px;translate:-50% 0;background:#503520;color:#fff8ea;padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:0 4px 14px #0003;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+
+function buildText(){
+  const lines=[];
+  const day=new Date();const date=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
+  lines.push('【苹果树下试用反馈】');
+  lines.push('称呼：'+(document.getElementById('nick').value.trim()||'（未填）'));
+  lines.push('日期：'+date);
+  lines.push('设备：'+state.device);
+  const ts=['查概念','追问','分拣复盘'].map(k=>{
+    const v=state.tasks[k];
+    const n=state.notes[k]?'（'+state.notes[k]+'）':'';
+    return k+(v?v+n:'未标记');
+  });
+  lines.push('任务完成：'+ts.join('｜'));
+  if(Object.keys(state.sus).length===10)lines.push('SUS：'+Array.from({length:10},(_,i)=>'S'+(i+1)+'='+state.sus[i]).join(' '));
+  if(Object.keys(state.trust).length===6)lines.push('信任：'+Array.from({length:6},(_,i)=>'T'+(i+1)+'='+state.trust[i]).join(' '));
+  lines.push('最想改的一处：'+(state.notes['最想改的一处']||'（未填）'));
+  lines.push('其他想法：'+(state.notes['其他想法']||'（未填）'));
+  return lines.join('\n');
+}
+
+document.getElementById('make').onclick=()=>{
+  const out=document.getElementById('out');
+  const miss=[];
+  if(Object.keys(state.tasks).length<3)miss.push('① 三个任务的状态');
+  if(Object.keys(state.sus).length<10)miss.push('② SUS 还有第 '+Object.keys(state.sus).length+'/10 题');
+  if(Object.keys(state.trust).length<6)miss.push('③ 信任量表还有 '+Object.keys(state.trust).length+'/6 题');
+  if(miss.length){toast('还差一点：'+miss.join('；'));out.hidden=true;return;}
+  const text=buildText();
+  out.value=text;out.hidden=false;
+  const done=()=>{toast('已生成并复制！去微信/QQ 粘贴发给同学吧 🍎');};
+  const fallback=()=>{out.select();try{document.execCommand('copy');done();}catch(_){toast('请长按文本框全选后手动复制');}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+};
+</script>
+</body></html>

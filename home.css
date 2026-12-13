@@ -1,0 +1,175 @@
+/* 贴纸封面与果园共用工具栏和弹窗。两幅立绘独立，避免覆盖果园点击区。 */
+#home,#orchard{position:absolute;inset:0}
+.return-home{
+  pointer-events:auto;display:flex;align-items:center;gap:.4em;
+  padding:.48em .85em .5em .62em;border:2px solid #794a26;border-radius:2em;
+  background:#fff9e7;color:#624122;box-shadow:0 3px #87592f;
+  text-decoration:none;font:900 clamp(14px,1.42vw,26px)/1 var(--hand)
+}
+.return-home svg{width:1.12em;height:1.12em;rotate:180deg}
+.return-home:hover{transform:translateY(-2px);background:#fffef8}
+[data-scene=home] :is(.girl,#wind,.return-home,.header [data-open=saved]){display:none}
+[data-scene=home]{background:#fff8e9}
+[data-scene=home]::before{
+  content:"";position:absolute;inset:0;background:url(assets/cover/paper.webp) center/100% 100% no-repeat;
+  pointer-events:none
+}
+[data-scene=home] .header{justify-content:flex-end;top:max(3.5%,env(safe-area-inset-top));right:3.4%}
+[data-scene=home] .tool{
+  width:clamp(42px,3.8vw,68px);font-size:clamp(16px,1.42vw,26px);
+  border:clamp(2px,.2vw,4px) solid #422616;color:#442315;background:#fffdf5;
+  box-shadow:0 3px #412010,0 6px 6px #75411f26
+}
+[data-scene=home] .tool svg{stroke-width:2.6}
+[data-scene=home] .tool[aria-pressed=true]{color:#c21b15;background:#ffe87f}
+[data-scene=home] .tool:active{transform:translateY(2px);box-shadow:0 1px #412010}
+#home{
+  --u:min(1vw,1.81svh);--ink:#44200f;--type:clamp(14px,calc(2.06 * var(--u)),49px);
+  width:min(100%,202svh);margin:auto;isolation:isolate
+}
+#home img{display:block;width:100%;height:auto;pointer-events:none}
+.cover-title,.welcome,.portal,.chat-label,.cover-art>*{
+  position:absolute;translate:-50% -50%
+}
+.cover-title{width:calc(44 * var(--u));left:32.5%;top:30%;rotate:-4deg}
+.welcome{
+  left:67.5%;top:39.5%;width:calc(18.95 * var(--u));border-radius:35% / 15%;
+  filter:drop-shadow(1px 4px 1px #75330f38) drop-shadow(1px 8px 8px #70360812);
+  transition:transform .2s ease-out,filter .2s ease-out
+}
+.wave-lines,.sun-lines,.swoop{position:absolute;height:auto;stroke-width:7;stroke:#f5a600}
+.wave-lines{width:17%;left:-10%;top:21%;stroke:#f7a000;rotate:4deg}
+.chat-label{
+  left:33%;top:57.4%;rotate:-3.5deg;
+  display:flex;align-items:center;justify-content:center;gap:.34em;
+  font-size:calc(2.45 * var(--u));width:7.54em;height:2.26em;
+  color:#e73120;background:#ffda38;
+  border:clamp(2px,.25vw,5px) solid var(--ink);
+  border-radius:2em 1.8em 2em 1.6em / 1.5em 1.9em 1.6em 1.8em;
+  box-shadow:0 .135em var(--ink),inset 0 .085em #fff19b,0 .28em .4em #71331120
+}
+.chat-label .talk-icon{width:1.18em;height:auto;aspect-ratio:32/30;rotate:-5deg}
+#home .chat-label img{width:4.35em}
+.chat-label:active{transform:translateY(.12em);box-shadow:0 .035em var(--ink)}
+.portal{
+  display:flex;flex-direction:column;align-items:center;
+  left:var(--x);top:var(--y);width:calc(var(--size) * var(--u));
+  text-decoration:none;font-size:var(--type);border-radius:28%
+}
+.portal>img{
+  rotate:var(--angle);filter:drop-shadow(1px 3px 1px #59301442) drop-shadow(0 5px 5px #69330916);
+  transition:rotate .22s ease,scale .22s ease
+}
+.portal span{
+  position:relative;display:block;width:var(--word);margin-top:.36em;rotate:var(--slant);
+  filter:drop-shadow(0 2px 1px #70360812)
+}
+.portal span:before{
+  content:"";position:absolute;z-index:-1;inset:-.25em -.48em -.28em;
+  background:#fffef7;border-radius:.24em .33em .27em .2em;
+  clip-path:polygon(2% 3%,21% 4%,54% 0,83% 2%,99% 0,98% 19%,100% 76%,98% 98%,72% 96%,43% 100%,19% 97%,0 100%,2% 59%,0 30%)
+}
+.tree-link{--x:15.9%;--y:70.8%;--size:14.3;--angle:-10deg;--slant:-5deg;--word:3.27em}
+.quiz-link{--x:36.5%;--y:81.7%;--size:13.8;--angle:8deg;--slant:3deg;--word:4.14em}
+.game-link{--x:54.2%;--y:78.3%;--size:10.3;--angle:-9deg;--slant:-5deg;--word:3.95em}
+.lab-link{--x:69.6%;--y:82.3%;--size:12.5;--angle:7deg;--slant:3deg;--word:5.03em}
+.journal-link{--x:84.1%;--y:67.2%;--size:15.5;--angle:9deg;--slant:4deg;--word:4.23em}
+.portal:active{transform:scale(.96)}
+#home :focus-visible{outline:3px dashed #16398a;outline-offset:7px}
+@media(hover:hover){
+  .portal:hover>img{rotate:0deg;scale:1.07}
+  .welcome:hover{
+    transform:translateY(-1%) scale(1.045) rotate(-2deg);
+    filter:drop-shadow(1px 6px 2px #75330f48) drop-shadow(1px 10px 9px #70360826)
+  }
+  .chat-label:hover,#home:has(.welcome:hover) .chat-label{background:#ffe568;transform:translateY(-3px)}
+  [data-scene=home] .tool:hover{background:#fff2bb}
+}
+.welcome:active{transform:scale(.96);filter:brightness(.94);transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){
+  #home *,[data-scene=home] .tool{transition:none}
+  .welcome:is(:hover,:active){transform:none}
+  #home .portal:hover>img{scale:1;rotate:var(--angle)}
+}
+
+/* 装饰固定在封面上，不参与点击。 */
+.cover-art{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#home .puff{left:85.4%;top:36%;width:calc(8.3 * var(--u));rotate:7deg}
+#home .gold-star{left:55.1%;top:9.8%;width:calc(4.6 * var(--u));rotate:14deg}
+#home .heart-doodle{left:80%;top:24%;width:calc(3.3 * var(--u));rotate:18deg}
+#home .spiral{left:24.8%;top:87.2%;width:calc(4 * var(--u));rotate:24deg}
+.paper-flight{left:4.8%;top:43.4%;width:calc(14 * var(--u));aspect-ratio:5/3}
+.paper-flight svg{width:100%;height:100%;stroke:#284ca3;stroke-width:3;stroke-dasharray:7 9}
+#home .paper-flight img{position:absolute;right:0;top:0;width:42%;rotate:-9deg}
+.swoop{width:calc(10.4 * var(--u));left:50.3%;top:53.5%;stroke:#2547af;stroke-width:4.5}
+.sun-lines{left:21.7%;top:54.8%;width:calc(3.3 * var(--u));rotate:-26deg;stroke:#ec3423;stroke-width:9}
+.paper-flecks{
+  left:0;top:0;width:calc(.78 * var(--u));aspect-ratio:1;border-radius:50%;background:none;
+  box-shadow:31vw 8svh #ffc11e,45vw 7.8svh #e82c20,6vw 62svh #faba14,48vw 88svh #faaf0c,
+    63vw 87svh #e92d25,94vw 50svh #3260c9,78vw 46svh #f5b512,25vw 72svh #ed3b27
+}
+@media(min-aspect-ratio:2/1){.paper-flecks{display:none}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.37/1){
+  .cover-title{top:31%}
+  .welcome{width:21vw;top:39%}
+  .tree-link{--size:16}
+  .quiz-link{--size:15}
+  .game-link{--size:11.7}
+  .journal-link{--size:16.8}
+  .chat-label{font-size:2.8vw;top:54%}
+  #home{--type:2.32vw}
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  [data-scene=home] .header{top:2.7%;right:2.5%}
+  [data-scene=home] .tool{width:clamp(31px,9svh,40px);font-size:13px}
+  #home{--type:max(12px,3.65svh)}
+  .chat-label{font-size:4.9svh}
+}
+/* 竖版单独编排。标题在上，小苹与问答组成中心，五张贴纸错开放置。 */
+@media(max-aspect-ratio:1/1){
+  [data-scene=home]::before{width:100svh;height:120vw;inset:50% auto auto 48%;translate:-50% -50%;rotate:90deg}
+  [data-scene=home] .header{top:max(2.6%,env(safe-area-inset-top));right:4%;left:4%}
+  [data-scene=home] .header nav{width:100%;justify-content:space-between;pointer-events:none}
+  [data-scene=home] .tool{pointer-events:auto;width:clamp(42px,9.9vw,58px)}
+  #home{
+    --u:min(1vw,.6svh);--type:clamp(15px,calc(4.5 * var(--u)),32px);
+    --girl-w:min(35.8vw,18.6svh)
+  }
+  .cover-title{top:17.2%;left:49.5%;width:calc(74 * var(--u))}
+  .welcome{top:48%;left:50.5%;width:var(--girl-w)}
+  .wave-lines{left:-7%;top:18%;width:15%}
+  .chat-label{min-height:40px;left:49.5%;top:calc(48% + 1.32 * var(--girl-w));font-size:calc(5 * var(--u))}
+  .tree-link{--x:16%;--y:45.5%;--size:24.7}
+  .quiz-link{--x:83%;--y:39%;--size:25.5}
+  .game-link{--x:16.7%;--y:75.2%;--size:21.5}
+  .journal-link{--x:84%;--y:78.5%;--size:25}
+  #home .gold-star{left:19%;top:29.2%;width:calc(7.5 * var(--u))}
+  #home .heart-doodle{left:70%;top:28.4%;width:calc(5.7 * var(--u))}
+  #home .puff{left:85%;top:56%;width:calc(16 * var(--u))}
+  #home .spiral{left:13%;top:60%;width:calc(7 * var(--u))}
+  .lab-link{--x:51%;--y:86.5%;--size:26;--angle:5deg;--slant:2deg}
+  .swoop,.sun-lines{display:none}
+  .paper-flight{left:20%;top:91%;width:calc(24 * var(--u))}
+  .paper-flecks{width:1.2vw;box-shadow:30vw 52svh #f8af20,71vw 51svh #2453b4,53vw 82.5svh #fbb907,29vw 60.5svh #ec3024,84vw 24svh #ffb525}
+}
+@media(max-aspect-ratio:1/2){
+  .cover-title{top:17.8%;left:50.4%;width:76.5vw}
+  .tree-link{--y:44%}
+  .quiz-link{--y:38.5%}
+  .journal-link{--y:76.8%}
+  .chat-label{font-size:5.1vw}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+  #home{--u:.63svh;--type:3svh;--girl-w:19.4svh}
+  .welcome{top:49%}
+  .tree-link{--x:19%;--size:29}
+  .quiz-link{--x:81%;--size:29}
+  .game-link{--x:21%;--size:23}
+  .journal-link{--x:81%;--size:31;--y:74%}
+  .chat-label{top:74.5%}
+  .paper-flight{top:91%;left:25%}
+  .lab-link{--y:89%;--size:25}
+  #home .spiral{left:9%;top:62%}
+  #home .puff{top:55%}
+  #home .heart-doodle{left:65.8%;top:30%}
+}

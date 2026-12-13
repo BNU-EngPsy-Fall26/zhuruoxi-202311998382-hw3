@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信号检测论 · 交互式实验室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="screen-game" class="screen">
+  <header class="topbar slim">
+    <h1 id="game-title">隔离区哨岗</h1>
+    <p class="topbar-sub" id="game-subtitle">封锁线深夜 · 在人影中寻找"它"</p>
+  </header>
+
+  <main class="wrap">
+    <!-- 游戏规则：常驻顶部一行 -->
+    <div class="rule-strip" id="rule-strip"></div>
+
+    <div class="game-status">
+      <span id="round-info">第 1 / 20 次</span>
+      <span id="record-info">已记录：击中 <b class="hl">0</b> · 误报 <b class="fa">0</b></span>
+    </div>
+
+    <!-- 第一轮开始前：游戏说明 + 开始按钮 -->
+    <div id="intro-panel" class="card intro-panel">
+      <h3>游戏说明</h3>
+      <div id="intro-text"></div>
+      <button id="btn-start-game" class="btn-primary">开始游戏</button>
+    </div>
+
+    <!-- 刺激呈现区 -->
+    <div id="stage" class="stage hidden">
+      <svg id="scene" viewBox="0 0 460 220" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="judge-mask" class="judge-mask hidden">
+        <div class="judge-icon">⚠</div>
+        <div class="judge-title">现在请判断</div>
+        <div class="judge-sub" id="judge-sub"></div>
+      </div>
+    </div>
+
+    <!-- 判断按钮 -->
+    <div id="judge-btns" class="judge-btns hidden">
+      <button id="btn-yes" class="btn-danger">有信号</button>
+      <button id="btn-no" class="btn-safe">无信号</button>
+    </div>
+
+    <!-- 即时反馈 -->
+    <div id="feedback" class="feedback"></div>
+
+    
+    <div id="miss-overlay" class="miss-overlay hidden">
+      <video id="miss-video" class="miss-video" muted playsinline preload="auto"></video>
+      <div class="miss-title" id="miss-title"></div>
+    </div>
+  </main>
+  <footer class="foot">信号检测论交互式实验室 · 工程心理学 · 2026</footer>
+</section>
+
+<section id="screen-lab" class="screen">
+  <header class="topbar slim">
+    <h1>概念实验室</h1>
+    <p class="topbar-sub">拖动滑块、移动鼠标——亲手改变判定标准，看指标如何变化</p>
+
+  </header>
+
+  <main class="wrap">
+    <div class="tabbar">
+      <button class="tab active" data-tab="dist">两个分布与判定标准</button>
+      <button class="tab" data-tab="roc">ROC 曲线</button>
+      <button class="tab" data-tab="payoff">标准与奖惩</button>
+    </div>
+
+    <!-- ===== 模块一：两个分布与判定标准 ===== -->
+    <div id="tab-dist" class="tab-panel active">
+      <!-- 场景预设：独立选择板块 -->
+      <div class="card scenario-card">
+        <h3>场景预设</h3>
+        <div class="scenario-btns">
+          <button class="scenario-btn active" data-sc="free">自由探索</button>
+          <button class="scenario-btn" data-sc="A">隔离区哨岗</button>
+          <button class="scenario-btn" data-sc="B">老宅巡夜</button>
+          <button class="scenario-btn" data-sc="med">医疗诊断</button>
+        </div>
+        <p class="muted small" id="sc-desc"></p>
+      </div>
+
+      <div class="card">
+        <div class="slider-row">
+          <label>信号强度 d'</label>
+          <input id="dist-d" type="range" min="0" max="4" step="0.05" value="1.8">
+          <span class="val" id="dist-d-val">1.80</span>
+        </div>
+        <div class="slider-row">
+          <label>判定标准 c（0=两分布交界）</label>
+          <input id="dist-c" type="range" min="-2" max="2" step="0.05" value="0.5">
+          <span class="val" id="dist-c-val">0.50</span>
+        </div>
+        <div class="plot-wrap">
+          <svg id="dist-plot" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="dist-tip" class="hover-tip"></div>
+        </div>
+        <p class="muted small">把鼠标移到曲线上任意位置：该位置左侧判为"噪音"——只有漏报概率、误报为 0。右侧判为"信号"——只有误报概率、漏报为 0。</p>
+      </div>
+
+      <!-- 混淆矩阵 与 SDT 指标：两个独立板块 -->
+      <div class="lab-grid">
+        <div class="card">
+          <h3>混淆矩阵（理论值）</h3>
+          <table class="cm-table small-cm">
+            <tr><th colspan="2" rowspan="2" class="cm-corner"></th><th colspan="2" class="cm-head">实际情况</th></tr>
+            <tr><th class="cm-head">信号</th><th class="cm-head">噪音</th></tr>
+            <tr><th rowspan="2" class="cm-side">判断</th><th class="cm-side">说"有"</th>
+              <td class="cm-cell cm-h" id="dcm-h">击中 H</td><td class="cm-cell cm-fa" id="dcm-fa">误报 FA</td></tr>
+            <tr><th class="cm-side">说"无"</th>
+              <td class="cm-cell cm-m" id="dcm-m">漏报 M</td><td class="cm-cell cm-cr" id="dcm-cr">正确拒斥 CR</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>SDT 指标</h3>
+          <table class="sdt-table">
+            <tr><td>击中率 P(H)</td><td id="dmt-ph">—</td></tr>
+            <tr><td>误报率 P(FA)</td><td id="dmt-fa">—</td></tr>
+            <tr><td>辨别力 d'</td><td id="dmt-d">—</td></tr>
+            <tr><td>判断标准 c</td><td id="dmt-c">—</td></tr>
+            <tr><td>判断标准 β</td><td id="dmt-beta">—</td></tr>
+            <tr><td>敏感度 A′（面积）</td><td id="dmt-ap">—</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 模块二：ROC 曲线 ===== -->
+    <div id="tab-roc" class="tab-panel">
+      <div class="card">
+        <div class="slider-row">
+          <label>信号强度 d'</label>
+          <input id="roc-d" type="range" min="0.1" max="4" step="0.05" value="1.8">
+          <span class="val" id="roc-d-val">1.80</span>
+        </div>
+        <div class="slider-row">
+          <label>判定标准 c（0=交界）</label>
+          <input id="roc-c" type="range" min="-2" max="2" step="0.05" value="0.5">
+          <span class="val" id="roc-c-val">0.50</span>
+        </div>
+        <div class="slider-row">
+          <label>信号方差 σ²(SN)</label>
+          <input id="roc-sigma" type="range" min="0.5" max="2" step="0.05" value="1">
+          <span class="val" id="roc-sigma-val">1.00</span>
+        </div>
+        <div class="roc-row">
+          <div>
+            <h3>ROC 曲线（红点 = 当前标准 c）</h3>
+            <svg id="roc-plot" viewBox="0 0 340 340" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div>
+            <h3>z 变换 ROC 曲线（直线，斜率随 SN 方差变化）</h3>
+            <svg id="zroc-plot" viewBox="0 0 340 340" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+        <div class="metrics small-metrics">
+          <div class="metric"><span class="m-label">击中率 P(H)</span><span class="m-val" id="rm-ph">—</span></div>
+          <div class="metric"><span class="m-label">误报率 P(FA)</span><span class="m-val" id="rm-pfa">—</span></div>
+          <div class="metric"><span class="m-label">当前 z(H) − z(FA)</span><span class="m-val" id="rm-dz">—</span></div>
+          <div class="metric"><span class="m-label">AUC（曲线下面积）</span><span class="m-val" id="rm-auc">—</span></div>
+        </div>
+        <p class="muted small" style="margin-top:10px">同一条 ROC 曲线 = 相同 d'、不同标准：拖动 c 只会让红点沿曲线移动，曲线本身与 AUC 都不变。AUC = <b id="rm-auc-inline">—</b>：0.5 = 随机，1.0 = 完美。</p>
+      </div>
+    </div>
+
+    <!-- ===== 模块三：标准与奖惩 ===== -->
+    <div id="tab-payoff" class="tab-panel">
+      <div class="card">
+        <div class="slider-row">
+          <label>先验概率 P(信号)</label>
+          <input id="pay-prior" type="range" min="0.05" max="0.95" step="0.01" value="0.5">
+          <span class="val" id="pay-prior-val">0.50</span>
+        </div>
+        <div class="slider-row">
+          <label>当前标准 c（0=交界）</label>
+          <input id="pay-c" type="range" min="-2" max="2" step="0.05" value="0.5">
+          <span class="val" id="pay-c-val">0.50</span>
+        </div>
+        <div class="slider-row">
+          <label>信号强度 d'（固定）</label>
+          <span class="val">1.80</span>
+        </div>
+
+        <h3>支付矩阵（整数，可正可负）</h3>
+        <table class="pay-table">
+          <tr><th></th><th>信号为真</th><th>噪音为真</th></tr>
+          <tr><th>说"有"</th>
+            <td>V(H) 击中奖励 <input id="pay-vh" type="number" step="1" value="10"></td>
+            <td>C(FA) 误报代价 <input id="pay-cfa" type="number" step="1" value="-5"></td></tr>
+          <tr><th>说"无"</th>
+            <td>C(M) 漏报代价 <input id="pay-cm" type="number" step="1" value="-10"></td>
+            <td>V(CR) 正确拒斥奖励 <input id="pay-vcr" type="number" step="1" value="2"></td></tr>
+        </table>
+
+        <div class="metrics small-metrics">
+          <div class="metric"><span class="m-label">当前 β</span><span class="m-val" id="pm-beta">—</span></div>
+          <div class="metric"><span class="m-label">当前期望收益</span><span class="m-val" id="pm-ev">—</span></div>
+          <div class="metric"><span class="m-label">最优 β*</span><span class="m-val" id="pm-beta-opt">—</span></div>
+          <div class="metric"><span class="m-label">最优 c*</span><span class="m-val" id="pm-c-opt">—</span></div>
+          <div class="metric"><span class="m-label">最优期望收益</span><span class="m-val" id="pm-ev-opt">—</span></div>
+        </div>
+
+        <div class="plot-wrap">
+          <svg id="pay-plot" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <p class="muted small">实线红标 = 你当前的标准 c。虚线金标 = 收益最大化时的最优标准 c*。调整先验概率或支付矩阵，看 c* 如何移动。</p>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">信号检测论交互式实验室 · 工程心理学 · 2026</footer>
+</section>
+
+<script src="app.js"></script>
+<script src="lab.js"></script>
+</body></html>
